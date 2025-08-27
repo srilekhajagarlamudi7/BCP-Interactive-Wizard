@@ -1,0 +1,80 @@
+<div class="step2-container">
+  <h2>Step 2 – Business Impact Analysis (BIA)</h2>
+
+  <form [formGroup]="step2Form">
+
+    <!-- One block per Process -->
+    <div formArrayName="processes">
+      <div *ngFor="let process of processes.controls; let i = index" [formGroupName]="i" class="process-block">
+
+        <!-- 🔹 Criticality -->
+        <div formGroupName="criticality" class="criticality-section">
+          <label><strong>Criticality (MTD)</strong></label>
+          <p class="hint">When does this process need to be restored if disrupted?</p>
+
+          <mat-form-field>
+            <mat-select formControlName="unit">
+              <mat-option value="Hours">Hours</mat-option>
+              <mat-option value="Days">Days</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <input matInput type="number" formControlName="value" placeholder="Enter number" />
+          </mat-form-field>
+        </div>
+
+        <!-- 🔹 Headcount -->
+        <div formArrayName="headcounts" class="headcount-section">
+          <label><strong>Headcount Requirement</strong></label>
+          <p class="hint">How many people are required at a minimum if the site is disrupted?</p>
+
+          <div *ngFor="let hc of getHeadcounts(i).controls; let j = index" [formGroupName]="j" class="headcount-row">
+            <mat-form-field>
+              <input matInput formControlName="site" placeholder="Site" />
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput type="number" formControlName="count" placeholder="Headcount" />
+            </mat-form-field>
+            <button type="button" mat-icon-button color="warn" (click)="removeHeadcount(i, j)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+
+          <button type="button" mat-stroked-button (click)="addHeadcount(i)">+ Add Headcount</button>
+        </div>
+
+        <!-- 🔹 Dependencies -->
+        <div formArrayName="dependencies" class="dependency-section">
+          <label><strong>Dependencies</strong></label>
+          <p class="hint">Are there any key systems, vendors, or other processes this depends on?</p>
+
+          <div *ngFor="let dep of getDependencies(i).controls; let k = index" [formGroupName]="k" class="dependency-row">
+            <mat-form-field>
+              <mat-select formControlName="type" placeholder="Select Type">
+                <mat-option *ngFor="let type of dependencyTypes" [value]="type">{{ type }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+              <input matInput formControlName="name" placeholder="Enter Name / Description" />
+            </mat-form-field>
+
+            <button type="button" mat-icon-button color="warn" (click)="removeDependency(i, k)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+
+          <button type="button" mat-stroked-button (click)="addDependency(i)">+ Add Dependency</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button type="button" mat-stroked-button color="primary" (click)="addProcess()">+ Add Process</button>
+      <!-- <button type="button" mat-flat-button color="accent" (click)="skipStep()">Skip Step</button> -->
+    </div>
+  </form>
+</div>

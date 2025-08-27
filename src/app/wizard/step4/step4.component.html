@@ -1,0 +1,14 @@
+<div class="step4-container">
+  <h2>Step 4 – Risk (Optional)</h2>
+
+  <form [formGroup]="step4Form">
+    <div class="form-row">
+      <label>Any major risks to note? (e.g., power outage, cyber incident, supply issue)</label>
+      <textarea formControlName="risks" placeholder="Enter risks here"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="button" mat-stroked-button color="primary" (click)="skipStep()">Skip Step</button>
+    </div>
+  </form>
+</div>

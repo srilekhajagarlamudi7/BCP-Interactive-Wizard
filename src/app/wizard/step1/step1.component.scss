@@ -1,0 +1,95 @@
+.bcp-details {
+  display: flex;
+  gap: 5px;           /* small gap between inputs */
+  margin-bottom: 15px;
+
+  .bcp-field {
+    width: 40%;       /* each input takes 40% of row width */
+    display: flex;
+    flex-direction: column;
+
+    input {
+      width: 50%;
+      padding: 5px 10px;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .required {
+      color: red;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+  }
+}
+
+.mat-body, .mat-body-2, .mat-typography .mat-body, .mat-typography .mat-body-2, .mat-typography {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    font-family: Roboto, sans-serif;
+    letter-spacing: .0178571429em;
+    margin-left:10%
+}
+
+ .required {
+      color: red;
+    }
+
+    .service-details {
+  display: flex;
+  gap: 10px;   /* small space between fields */
+  margin-bottom: 15px;
+
+  .service-field {
+    flex: 1;  /* each input takes equal width */
+    display: flex;
+    flex-direction: column;
+
+    input {
+      width: 40%;
+      padding: 5px 10px;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .required {
+      color: red;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+  }
+
+  .process-label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.required {
+  color: red;
+  margin-left: 2px;
+}
+
+}
+
+::ng-deep .mat-mdc-option {
+  min-height: 32px !important;   /* default ~48px */
+  padding: 2px 12px !important;  /* tighten spacing */
+  font-size: 13px;               /* smaller font */
+}
+
+

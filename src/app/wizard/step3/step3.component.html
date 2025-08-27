@@ -1,0 +1,32 @@
+<div class="step3-container">
+  <h2>Step 3 – Communication</h2>
+
+  <form [formGroup]="step3Form">
+
+    <div formArrayName="notifications">
+      <div *ngFor="let notif of notifications.controls; let i = index" [formGroup]="asFormGroup(notif)" class="notification-row">
+
+        <mat-form-field class="notification-field">
+          <input matInput placeholder="Name / Group / Distribution List" formControlName="name" />
+          <mat-error *ngIf="notif.get('name')?.invalid && notif.get('name')?.touched">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="notification-field">
+          <input matInput placeholder="Email" formControlName="email" />
+          <mat-error *ngIf="notif.get('email')?.invalid && notif.get('email')?.touched">
+            Enter valid email
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-icon-button color="warn" type="button" (click)="removeNotification(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <button mat-stroked-button type="button" (click)="addNotification()">+ Add Notification</button>
+
+  </form>
+</div>

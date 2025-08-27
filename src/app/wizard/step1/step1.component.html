@@ -1,0 +1,69 @@
+<div class="step1-container">
+  <h2>Step 1 – BCP Details</h2>
+
+  <form [formGroup]="step1Form">
+    <div class="bcp-details">
+      <div class="bcp-field">
+        <label>Name of BCP <span class="required">*</span></label>
+        <input type="text" formControlName="bcpName" placeholder="Enter BCP Name" />
+        <div *ngIf="step1Form.get('bcpName')?.invalid && step1Form.get('bcpName')?.touched" class="error">
+          BCP Name is required
+        </div>
+      </div>
+
+      <div class="bcp-field">
+        <label>Business Unit</label>
+        <input type="text" formControlName="businessUnit" placeholder="Enter Business Unit" />
+      </div>
+
+      <div class="bcp-field">
+        <label>Sub-Business Unit</label>
+        <input type="text" formControlName="subBusinessUnit" placeholder="Enter Sub-Business Unit" />
+      </div>
+    </div>
+
+    <div class="service-details">
+      <div class="service-field">
+        <label>
+          What’s the name of the service you want to protect? 
+          <span class="required">*</span>
+        </label>
+        <input type="text" formControlName="serviceName" placeholder="Enter Service Name" />
+        <div *ngIf="step1Form.get('serviceName')?.invalid && step1Form.get('serviceName')?.touched" class="error">
+          Service Name is required
+        </div>
+      </div>
+
+      <div class="service-field">
+        <label>Description</label>
+        <input type="text" formControlName="description" placeholder="Enter Description" />
+      </div>
+    </div>
+
+    <p><strong>Note:</strong> One service per BCP</p>
+
+    <div class="process-section">
+      <label class="process-label">What are the main processes this service depends on?</label>
+
+      <div formArrayName="processes">
+        <div *ngFor="let process of processes.controls; let i = index" [formGroup]="asFormGroup(process)" class="process-row">
+          <input type="text" formControlName="name" placeholder="Process Name *" />
+
+          <mat-form-field appearance="outline" class="site-select">
+            <mat-label>Sites</mat-label>
+            <mat-select formControlName="sites" multiple>
+              <mat-option *ngFor="let site of availableSites" [value]="site">{{ site }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <input type="text" formControlName="ownerPrimary" placeholder="Primary Owner (Name + Email)" />
+          <input type="text" formControlName="ownerBackup" placeholder="Backup Owner (Name + Email)" />
+
+          <button type="button" (click)="removeProcess(i)">Delete</button>
+        </div>
+      </div>
+
+      <button type="button" (click)="addProcess()">+ Add Process</button>
+    </div>
+  </form>
+</div>
